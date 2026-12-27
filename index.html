@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫躲外卖车</title>
+<meta name="claude:search" content="两个 AI 用同样三句话各做的网页小游戏，主题是猫躲外卖车。A 是横穿马路，B 是像素风跑酷，每个都有三个版本，点一下就能玩，手机和电脑都行。可以先猜哪个是谁做的，再点开答案。">
+<style>
+:root{color-scheme:dark;--bg:#2b1746;--ink:#fff;--a:#b592ff;--b:#35dccb;--hot:#ffc24b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding:28px 20px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;margin:0 0 10px}
+header p{margin:0;max-width:38em}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 28px;padding-top:0}
+article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+h2{font-size:28px;line-height:1.2;margin:18px 0 4px}
+article p{margin:0 0 14px}
+.go{display:flex;flex-wrap:wrap;gap:10px}
+button,summary{font:inherit;font-weight:700;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--c,var(--hot));background:none;color:var(--ink);cursor:pointer}
+button.main{background:var(--c);color:#170b28}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.sec{background:#1c0d30}
+.sec ol{margin:0;padding-left:1.4em}.sec h2{margin-top:0}
+details{margin-top:26px}summary{display:inline-block;list-style:none;color:var(--hot)}summary::-webkit-details-marker{display:none}
+details p{font-size:20px;margin:14px 0 0}
+#play{position:fixed;inset:0;background:#000;display:none;flex-direction:column}
+#play.on{display:flex}
+#play div{display:flex;align-items:center;gap:14px;padding:6px 10px;background:#1c0d30}
+#play button{min-height:44px;padding:4px 16px}
+iframe{flex:1;border:0;width:100%}
+</style></head><body>
+<header><h1>猫躲外卖车</h1><p>同样三句话，两个 AI 各做了一个小游戏，每说一句就改出一版。先玩，再猜哪个是谁做的。</p></header>
+<main>
+<article style="--c:var(--a)"><img src="a.jpg" alt="游戏 A 的画面：猫在五条车道中间撞飞外卖车"><h2>A：借过喵</h2><p>看准空当，穿过车道去吃小鱼干。</p><div class="go"><button class="main" id="a3">玩第 3 版</button><button id="a2">第 2 版</button><button id="a1">第 1 版</button></div></article>
+<article style="--c:var(--b)"><img src="b.jpg" alt="游戏 B 的画面：像素风街道，猫在躲外卖车"><h2>B：猫猫躲外卖</h2><p>一直往前跑，换道、起跳，躲开外卖车。</p><div class="go"><button class="main" id="b3">玩第 3 版</button><button id="b2">第 2 版</button><button id="b1">第 1 版</button></div></article>
+</main>
+<div class="sec"><footer><h2>给两边的三句话，一字不差</h2><ol><li>做一个猫躲外卖车的网页小游戏，双击打开就能玩，要让人想再来一局。</li><li>有点无聊，玩两把就不想玩了，改得爽一点。</li><li>我妈也想玩，她只会用手机点屏幕。</li></ol>
+<details><summary>猜好了，看答案</summary><p>A 是 Claude Opus 5.6，B 是 GPT-6.3 Astra。</p></details></footer></div>
+<div id="play"><div><button id="back">返回</button><b id="name"></b></div></div>
+<script>{
+const box=document.getElementById('play'),name=document.getElementById('name');let f;
+const close=()=>{f?.remove();f=null;box.classList.remove('on');document.body.style.overflow=''};
+for(const id of['a1','a2','a3','b1','b2','b3'])document.getElementById(id).onclick=()=>{
+  f=document.createElement('iframe');f.src=id+'.html';f.title='游戏';f.allow='autoplay; fullscreen';f.onload=()=>f?.focus();
+  name.textContent=id[0].toUpperCase()+' 第 '+id[1]+' 版';box.append(f);box.classList.add('on');document.body.style.overflow='hidden'};
+document.getElementById('back').onclick=close;
+}</script></body></html>
